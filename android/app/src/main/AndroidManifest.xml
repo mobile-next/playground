@@ -90,6 +90,20 @@
                 <data android:scheme="playground" android:host="login-successful" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".AppLinkActivity"
+            android:exported="true"
+            android:label="App Link"
+            android:parentActivityName=".MainActivity">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="playground-a.mobilenext.ai" />
+                <data android:host="playground-b.mobilenext.ai" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>
