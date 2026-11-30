@@ -1,3 +1,6 @@
+## [1.0.10](https://github.com/mobile-next/playground/releases/tag/v1.0.10) (2026-11-30)
+* Feat: App Link screen on Android, opened by https links to two auto-verified test domains, for testing app-link approval ([#33](https://github.com/mobile-next/playground/pull/33))
+
 ## [1.0.9](https://github.com/mobile-next/playground/releases/tag/v1.0.9) (2026-11-17)
 * Feat: Drag and Drop section on Basic UI screen for both platforms, a red box to drag into a dotted box ([#30](https://github.com/mobile-next/playground/pull/30))
 * Feat: Double Tap Me button on Basic UI screen for both platforms, telling a single tap from a double tap ([#31](https://github.com/mobile-next/playground/pull/31))
