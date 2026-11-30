@@ -7,7 +7,7 @@ import com.google.android.material.appbar.MaterialToolbar
 
 // Opened by https links to the two test hosts in the manifest. The hosts have no
 // assetlinks.json, so Android never verifies them; a test approves them with
-// `pm set-app-links` and reads the URL back from the screen.
+// `pm set-app-links` (Android 12+) and reads the URL back from the screen.
 class AppLinkActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
