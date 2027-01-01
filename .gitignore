@@ -29,3 +29,7 @@ android/.idea/assetWizardSettings.xml
 android/captures/
 android/.externalNativeBuild/
 android/.cxx/
+
+# Shared Kotlin module
+shared/build/
+android/.kotlin/

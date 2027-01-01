@@ -7,11 +7,16 @@ IPA_NAME     = Playground-$(VERSION).ipa
 ARCHIVE_PATH = $(BUILD_DIR)/$(SCHEME).xcarchive
 IPA_DIR      = $(BUILD_DIR)/ipa
 
-.PHONY: all clean
+.PHONY: all clean shared
 
 all: $(ZIP_NAME) $(IPA_NAME)
 
-$(ZIP_NAME):
+# the Kotlin code with the Ktor client, which the Xcode project links. Gradle knows when it is
+# up to date
+shared:
+	../android/gradlew -p ../android :shared:assembleSharedReleaseXCFramework
+
+$(ZIP_NAME): shared
 	xcodebuild \
 		-project $(PROJECT) \
 		-scheme $(SCHEME) \
@@ -21,7 +26,7 @@ $(ZIP_NAME):
 		build
 	cd $(BUILD_DIR)/Build/Products/Debug-iphonesimulator && zip -r $(CURDIR)/$(ZIP_NAME) $(SCHEME).app
 
-$(IPA_NAME):
+$(IPA_NAME): shared
 	xcodebuild archive \
 		-project $(PROJECT) \
 		-scheme $(SCHEME) \

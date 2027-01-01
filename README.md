@@ -9,7 +9,8 @@ Playground for iOS and Android is an app that exercises a wide range of native U
 ```
 playground/
 ├── ios/        # SwiftUI app (Xcode project)
-└── android/    # Kotlin app (Gradle project)
+├── android/    # Kotlin app (Gradle project)
+└── shared/     # Kotlin Multiplatform module with the Ktor requests of both apps
 ```
 
 Both implementations are feature-equivalent: same screens, same components, same accessibility labels.
@@ -55,7 +56,11 @@ Includes a reveal/hide toggle for the password field.
 
 Requirements: Xcode 15+, iOS 17+ simulator or device.
 
+The Ktor requests are in Kotlin, which needs JDK 17+ and the Android SDK. Build them first, and again
+after changing `shared/`:
+
 ```
+make -C ios shared
 open ios/playground.xcodeproj
 ```
 
@@ -63,12 +68,15 @@ Select a simulator or device and press Run (⌘R).
 
 ### 🤖 Android
 
-Requirements: Android Studio Hedgehog+, min SDK 26, compile SDK 36.
+Requirements: Android Studio Hedgehog+, min SDK 26, compile SDK 37.
 
 ```
 cd android
-./gradlew assembleDebug
+./gradlew assembleOkhttp5Debug
 ```
+
+There are two flavors, because an app can only have one version of OkHttp: `okhttp5`, with Ktor, and
+`okhttp4`, without. They have the same package name, so installing one replaces the other.
 
 Or open the `android/` folder in Android Studio and run the `app` configuration.
 

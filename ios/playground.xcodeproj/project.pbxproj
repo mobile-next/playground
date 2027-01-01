@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000003 /* Alamofire */; };
+		A10000000000000000000005 /* Shared.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* Shared.xcframework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		2DBD150A2FB0D98700444FB9 /* playground.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = playground.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000004 /* Shared.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Shared.xcframework; path = ../shared/build/XCFrameworks/release/Shared.xcframework; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -28,6 +30,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000001 /* Alamofire in Frameworks */,
+				A10000000000000000000005 /* Shared.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -38,6 +41,7 @@
 			isa = PBXGroup;
 			children = (
 				2DBD150C2FB0D98700444FB9 /* playground */,
+				A10000000000000000000004 /* Shared.xcframework */,
 				2DBD150B2FB0D98700444FB9 /* Products */,
 			);
 			sourceTree = "<group>";
