@@ -17,41 +17,49 @@
             style="@style/Widget.Playground.Toolbar" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <Button
-            android:id="@+id/btn_okhttp_get"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAllCaps="false"
-            android:text="OkHttp GET" />
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <Button
-            android:id="@+id/btn_okhttp_post"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAllCaps="false"
-            android:text="OkHttp POST" />
+            <Button
+                android:id="@+id/btn_okhttp_get"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:text="OkHttp GET" />
 
-        <Button
-            android:id="@+id/btn_urlconnection_get"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAllCaps="false"
-            android:text="HttpURLConnection GET" />
+            <Button
+                android:id="@+id/btn_okhttp_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:text="OkHttp POST" />
 
-        <TextView
-            android:id="@+id/network_result"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="16dp"
-            android:textSize="15sp"
-            android:textColor="#000000" />
-    </LinearLayout>
+            <Button
+                android:id="@+id/btn_urlconnection_get"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:text="HttpURLConnection GET" />
+
+            <include layout="@layout/network_ktor" />
+
+            <TextView
+                android:id="@+id/network_result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="16dp"
+                android:textSize="15sp"
+                android:textColor="#000000" />
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

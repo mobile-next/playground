@@ -1,5 +1,6 @@
 import SwiftUI
 import Alamofire
+import Shared
 
 // The app's own URLSession, built at launch the way most apps keep one around, so a tool
 // that attaches later meets a session that already exists. URLSession.shared is the
@@ -22,26 +23,41 @@ enum NetworkClients {
 // "<stack> <METHOD> <status> <body>" or "<stack> <METHOD> error: <message>".
 struct NetworkScreen: View {
     @State private var result = "idle"
+    // Each Ktor request has a result of its own, so both can run at once, and a test sees when
+    // a network tool gives one the response of the other.
+    @State private var ktorGetResult = ""
+    @State private var ktorPostResult = ""
 
     private static let maxBodyChars = 300
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Button("URLSession.shared GET") { sharedGet() }
-            Button("URLSession HTTP GET") { sessionGet(NetworkClients.httpGetURL, label: "session HTTP GET") }
-            Button("Alamofire HTTPS GET") { alamofireGet(NetworkClients.getURL, label: "alamofire HTTPS GET") }
-            Button("Alamofire HTTP GET") { alamofireGet(NetworkClients.httpGetURL, label: "alamofire HTTP GET") }
-            Button("URLSession.shared POST") { Task { await sharedPost() } }
-            Button("Custom session GET") { customGet() }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Button("URLSession.shared GET") { sharedGet() }
+                Button("URLSession HTTP GET") { sessionGet(NetworkClients.httpGetURL, label: "session HTTP GET") }
+                Button("Alamofire HTTPS GET") { alamofireGet(NetworkClients.getURL, label: "alamofire HTTPS GET") }
+                Button("Alamofire HTTP GET") { alamofireGet(NetworkClients.httpGetURL, label: "alamofire HTTP GET") }
+                Button("URLSession.shared POST") { Task { await sharedPost() } }
+                Button("Custom session GET") { customGet() }
+                Button("Ktor GET") { ktorGet() }
+                Button("Ktor POST") { ktorPost() }
 
-            Text(result)
-                .font(.system(.body, design: .monospaced))
-                .accessibilityIdentifier("network-result")
-                .accessibilityLabel(result)
-            Spacer()
+                Text(result)
+                    .font(.system(.body, design: .monospaced))
+                    .accessibilityIdentifier("network-result")
+                    .accessibilityLabel(result)
+                Text(ktorGetResult)
+                    .font(.system(.body, design: .monospaced))
+                    .accessibilityIdentifier("ktor-get-result")
+                    .accessibilityLabel(ktorGetResult)
+                Text(ktorPostResult)
+                    .font(.system(.body, design: .monospaced))
+                    .accessibilityIdentifier("ktor-post-result")
+                    .accessibilityLabel(ktorPostResult)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
         .navigationTitle("Network")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -88,6 +104,20 @@ struct NetworkScreen: View {
         NetworkClients.customSession.dataTask(with: NetworkClients.getURL) { data, response, error in
             show(label, data: data, response: response, error: error)
         }.resume()
+    }
+
+    private func ktorGet() {
+        ktorGetResult = "ktor GET pending"
+        KtorRequests.shared.get(url: NetworkClients.getURL.absoluteString) { text in
+            DispatchQueue.main.async { ktorGetResult = "ktor GET \(compact(text))" }
+        }
+    }
+
+    private func ktorPost() {
+        ktorPostResult = "ktor POST pending"
+        KtorRequests.shared.post(url: NetworkClients.postURL.absoluteString, json: NetworkClients.postBody) { text in
+            DispatchQueue.main.async { ktorPostResult = "ktor POST \(compact(text))" }
+        }
     }
 
     private func show(_ label: String, data: Data?, response: URLResponse?, error: Error?) {

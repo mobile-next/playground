@@ -20,6 +20,12 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
 
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
       - name: Build iOS artifacts
         run: make ios VERSION=${{ env.VERSION }}
 
@@ -58,4 +64,6 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           body_path: release-notes.md
-          files: android/Playground-${{ env.VERSION }}.apk
+          files: |
+            android/Playground-${{ env.VERSION }}.apk
+            android/Playground-${{ env.VERSION }}-okhttp4.apk

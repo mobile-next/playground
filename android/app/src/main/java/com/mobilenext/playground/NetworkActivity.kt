@@ -44,6 +44,7 @@ class NetworkActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btn_okhttp_get).setOnClickListener { okHttpGet() }
         findViewById<Button>(R.id.btn_okhttp_post).setOnClickListener { okHttpPost() }
         findViewById<Button>(R.id.btn_urlconnection_get).setOnClickListener { urlConnectionGet() }
+        setUpKtorButtons()
     }
 
     private fun okHttpGet() {
@@ -89,14 +90,16 @@ class NetworkActivity : AppCompatActivity() {
     }
 
     // One line, so the whole result fits in a single UI tree label.
-    private fun compact(text: String): String {
+    fun compact(text: String): String {
         return text.replace(Regex("\\s+"), " ").trim().take(MAX_BODY_CHARS)
     }
 
-    private fun showResult(text: String) {
+    private fun showResult(text: String) = showResult(result, text)
+
+    fun showResult(view: TextView, text: String) {
         runOnUiThread {
-            result.text = text
-            result.contentDescription = text
+            view.text = text
+            view.contentDescription = text
         }
     }
 }
