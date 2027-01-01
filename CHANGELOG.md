@@ -1,3 +1,8 @@
+## [1.0.11](https://github.com/mobile-next/playground/releases/tag/v1.0.11) (2027-01-01)
+* Feat: Ktor GET and Ktor POST on the Network screen for both platforms, for capture and interception testing ([#36](https://github.com/mobile-next/playground/pull/36))
+* Feat: `Playground-1.0.11.apk` now has OkHttp 5.5.1, and a second app, `Playground-1.0.11-okhttp4.apk`, has OkHttp 4.12.0 and no Ktor. Installing one replaces the other ([#36](https://github.com/mobile-next/playground/pull/36))
+* Feat: the iOS app runs on iOS 17.0 and later ([#35](https://github.com/mobile-next/playground/pull/35))
+
 ## [1.0.10](https://github.com/mobile-next/playground/releases/tag/v1.0.10) (2026-11-30)
 * Feat: App Link screen on Android, opened by https links to two auto-verified test domains, for testing app-link approval ([#33](https://github.com/mobile-next/playground/pull/33))
 
